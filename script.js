@@ -1,21 +1,7 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");
 const progressBar = document.querySelector("#progress-bar");
-const motionButton = document.querySelector(".motion-toggle");
-const motionLabel = document.querySelector(".motion-label");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-motionButton.hidden = reducedMotion.matches;
-motionButton.addEventListener("click", () => {
-  const paused = motionButton.getAttribute("aria-pressed") !== "true";
-  motionButton.setAttribute("aria-pressed", String(paused));
-  motionLabel.textContent = paused ? "Activar efectos" : "Pausar efectos";
-  document.body.classList.toggle("motion-paused", paused);
-  if (paused) document.querySelector(".confetti").replaceChildren();
-});
-reducedMotion.addEventListener("change", () => {
-  motionButton.hidden = reducedMotion.matches;
-});
 
 menuButton.addEventListener("click", () => {
   const isOpen = menuButton.getAttribute("aria-expanded") === "true";
@@ -58,13 +44,27 @@ document.querySelectorAll(".emotion-button").forEach((button) => {
   });
 });
 
+const quizFeedback = {
+  parlamento: "Es un parlamento: muestra lo que dice el personaje. ¡Prueba otra vez!",
+  acotacion: "¡Exacto! La acotación indica una acción que puede representarse.",
+  narracion: "Es narración: un narrador cuenta lo sucedido. ¡Prueba otra vez!"
+};
+document.querySelectorAll(".quiz-options button").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".quiz-options button").forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    document.querySelector(".quiz-feedback").textContent = quizFeedback[button.dataset.answer];
+  });
+});
+
 const applauseButton = document.querySelector(".applause-button");
 const applauseMessage = document.querySelector(".applause-message");
 const confetti = document.querySelector(".confetti");
 applauseButton.addEventListener("click", () => {
   applauseMessage.textContent = "¡Un aplauso por cada nueva historia! ✦";
   confetti.replaceChildren();
-  if (reducedMotion.matches || document.body.classList.contains("motion-paused")) return;
+  if (reducedMotion.matches) return;
   for (let i = 0; i < 18; i += 1) {
     const piece = document.createElement("span");
     piece.style.setProperty("--x", `${(i % 9 - 4) * 28}px`);
@@ -77,7 +77,7 @@ applauseButton.addEventListener("click", () => {
 
 if ("IntersectionObserver" in window) {
   const revealItems = document.querySelectorAll(
-    ".section-top, .split-heading, .proposal-intro, .diagnosis-card, .insight, .transformation, .demo-header, .demo, .director, .timeline article, .strategy-grid article, .evaluation-layout > div, .future-grid article, .impact, .school-layout > div"
+    ".section-top, .split-heading, .proposal-intro, .diagnosis-card, .insight, .transformation, .demo-header, .demo, .director, .scene-tools, .timeline article, .strategy-grid article, .evaluation-layout > div, .scene-quiz, .future-grid article, .impact, .school-layout > div"
   );
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
@@ -95,7 +95,7 @@ if ("IntersectionObserver" in window) {
 
 const hero = document.querySelector(".hero");
 hero.addEventListener("pointermove", (event) => {
-  if (event.pointerType === "touch" || reducedMotion.matches || document.body.classList.contains("motion-paused")) return;
+  if (event.pointerType === "touch" || reducedMotion.matches) return;
   const bounds = hero.getBoundingClientRect();
   hero.style.setProperty("--spot-x", `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
   hero.style.setProperty("--spot-y", `${((event.clientY - bounds.top) / bounds.height) * 100}%`);

@@ -10,15 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="effects.css">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="effects.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
   <header class="header">
     <a class="brand" href="#inicio" aria-label="Volver al inicio"><span class="brand-mark">✳</span><span>DE NARRADORES<br><strong>A DRAMATURGOS</strong></span></a>
-    <button class="motion-toggle" type="button" aria-pressed="false" hidden><span aria-hidden="true">✦</span> <span class="motion-label">Pausar efectos</span></button>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menú <span aria-hidden="true">☰</span></button>
     <nav id="navigation" aria-label="Navegación principal">
       <a href="#diagnostico">Diagnóstico</a><a href="#propuesta">Propuesta</a><a href="#implementacion">Implementación</a><a href="#estrategias">Estrategias</a><a href="#evaluacion">Evaluación</a><a href="#proyecciones">Proyecciones</a>
@@ -37,6 +36,7 @@
         </div>
         <div class="stage" aria-hidden="true">
           <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
+          <div class="stage-lights"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="stage-star star-one">✳</div><div class="stage-star star-two">✦</div>
           <div class="stage-card card-back"><span>UNA HISTORIA</span><div class="text-lines"><i></i><i></i><i></i><i></i></div></div>
           <div class="stage-card card-front"><span>UNA NUEVA ESCENA</span><div class="quote-mark">“</div><div class="dialogue-line"></div><div class="dialogue-line short"></div><small>PERSONAJES · ACCIÓN · VOZ</small></div>
@@ -62,6 +62,8 @@
         <div class="insight"><span class="insight-icon">“</span><p>El desafío no es solo escribir más, sino <strong>escribir de otra manera.</strong></p><span class="insight-arrow" aria-hidden="true">↗</span></div>
       </div>
     </section>
+
+    <div class="story-ribbon" aria-hidden="true"><div class="ribbon-track"><span>PERSONAJES ✦ CONFLICTO ✦ PARLAMENTOS ✦ ACOTACIONES ✦ IMAGINACIÓN ✦</span><span>PERSONAJES ✦ CONFLICTO ✦ PARLAMENTOS ✦ ACOTACIONES ✦ IMAGINACIÓN ✦</span></div></div>
 
     <section class="section proposal" id="propuesta">
       <div class="wrap">
@@ -90,6 +92,14 @@
             </div>
             <p class="director-script" aria-live="polite"><span>ELENA</span><br><em id="emotion-direction">(Sonríe y corre hacia Tomás con entusiasmo).</em><br>¡Tomás! Al fin te encuentro.</p>
             <span class="director-note">LA MISMA FRASE · UNA NUEVA INTENCIÓN</span>
+          </div>
+        </div>
+        <div class="scene-tools">
+          <div class="scene-tools-heading"><span class="mini-label">ENTRE BASTIDORES</span><h3>Las piezas de una escena.</h3><p>Abre cada elemento para descubrir su función.</p></div>
+          <div class="tool-list">
+            <details><summary><span>01</span> Parlamento <b aria-hidden="true">+</b></summary><p>Es lo que dice un personaje y permite que escuchemos su voz.</p></details>
+            <details><summary><span>02</span> Acotación <b aria-hidden="true">+</b></summary><p>Orienta la representación: muestra acciones, emociones o el espacio.</p></details>
+            <details><summary><span>03</span> Conflicto <b aria-hidden="true">+</b></summary><p>Es el problema o tensión que impulsa la acción de la historia.</p></details>
           </div>
         </div>
         <div class="oa-note"><span>✦</span><p><strong>Vinculación curricular · OA 13</strong><br>Expresarse creativamente mediante la escritura de textos de diversos géneros.</p></div>
@@ -129,6 +139,17 @@
         <div class="evaluation-layout">
           <div><h2>El proceso también<br><em>merece aplausos.</em></h2><p class="section-lead">La evaluación es formativa: observa la producción, acompaña las decisiones y abre espacio para mejorar.</p><div class="check-list"><p><span>✓</span> Conserva personajes y conflicto.</p><p><span>✓</span> Organiza parlamentos coherentes.</p><p><span>✓</span> Incorpora acotaciones pertinentes.</p><p><span>✓</span> Comparte y reflexiona sobre su trabajo.</p></div></div>
           <div class="ticket"><div class="ticket-top"><span>TICKET DE SALIDA</span><span>✳</span></div><span class="ticket-kicker">Y EL PREMIO ES PARA...</span><h3>Dramaturgos<br><em>Award.</em></h3><div class="ticket-line"></div><div class="ticket-question"><span>01</span><p><strong>El gran descubrimiento</strong><br>¿Qué aprendí hoy?</p></div><div class="ticket-question"><span>02</span><p><strong>Detrás de escena</strong><br>¿Qué me ayudó a aprender?</p></div><div class="ticket-question"><span>03</span><p><strong>Mi próximo proyecto</strong><br>¿Qué quiero mejorar y cómo?</p></div><div class="ticket-bottom">REFLEXIONAR TAMBIÉN ES CREAR <span>✦</span></div></div>
+        </div>
+        <div class="scene-quiz">
+          <div><span class="mini-label">UN PEQUEÑO DESAFÍO ✦</span><h3>¿Cuál es la acotación?</h3><p>Elige la frase que orienta la representación.</p></div>
+          <div class="quiz-content">
+            <div class="quiz-options" role="group" aria-label="Elige la acotación">
+              <button type="button" data-answer="parlamento" aria-pressed="false">A <span>ELENA: ¡Tomás, te encontré!</span></button>
+              <button type="button" data-answer="acotacion" aria-pressed="false">B <span>(Elena sonríe y saluda con la mano).</span></button>
+              <button type="button" data-answer="narracion" aria-pressed="false">C <span>Elena había buscado a Tomás toda la tarde.</span></button>
+            </div>
+            <p class="quiz-feedback" role="status">Selecciona una opción para descubrirlo.</p>
+          </div>
         </div>
       </div>
     </section>
