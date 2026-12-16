@@ -6,6 +6,8 @@
   pointer-events: none;
 }
 .hero-glow { animation: glow-breathe 7s ease-in-out infinite alternate; }
+.orbit-one { animation: orbit-sway-one 12s ease-in-out infinite; }
+.orbit-two { animation: orbit-sway-two 14s ease-in-out infinite; }
 .card-back { animation: float-back 6s ease-in-out infinite; }
 .card-front { animation: float-front 5s ease-in-out infinite; }
 .star-one, .closing-star { animation: star-turn 9s ease-in-out infinite; }
@@ -25,7 +27,11 @@
 
 .story-ribbon { overflow: hidden; background: var(--lime); color: #393445; padding: 13px 0; }
 .ribbon-track { display: flex; width: max-content; animation: ribbon-move 28s linear infinite; }
-.ribbon-track span { padding-right: 35px; white-space: nowrap; font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+.ribbon-group { display: flex; flex: none; min-width: 100vw; justify-content: space-around; }
+.ribbon-group span { padding-right: 35px; white-space: nowrap; font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+.impact-star { animation: star-turn 12s ease-in-out infinite; }
+.transform-icon { animation: icon-float 4s ease-in-out infinite; }
+.transform-side.result .transform-icon { animation-delay: -2s; }
 
 .reveal { opacity: 0; translate: 0 25px; transition: opacity .65s ease, translate .65s ease; }
 .reveal.is-visible { opacity: 1; translate: 0 0; }
@@ -126,6 +132,9 @@
 @keyframes float-back { 50% { transform: translateY(-12px) rotate(-10deg); } }
 @keyframes float-front { 50% { transform: translateY(12px) rotate(12deg); } }
 @keyframes glow-breathe { to { opacity: .8; transform: scale(1.12); } }
+@keyframes orbit-sway-one { 50% { transform: rotate(-15deg) scale(1.03); } }
+@keyframes orbit-sway-two { 50% { transform: rotate(15deg) scale(.96); } }
+@keyframes icon-float { 50% { transform: translateY(-9px) rotate(12deg); } }
 @keyframes star-turn { 50% { transform: rotate(50deg) scale(1.15); } }
 @keyframes twinkle { 50% { opacity: .4; transform: scale(.7) rotate(45deg); } }
 @keyframes pulse-light { 50% { box-shadow: 0 0 0 9px #d9ee8809; } }
