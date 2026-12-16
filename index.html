@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="effects.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -17,6 +18,7 @@
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
   <header class="header">
     <a class="brand" href="#inicio" aria-label="Volver al inicio"><span class="brand-mark">✳</span><span>DE NARRADORES<br><strong>A DRAMATURGOS</strong></span></a>
+    <button class="motion-toggle" type="button" aria-pressed="false" hidden><span aria-hidden="true">✦</span> <span class="motion-label">Pausar efectos</span></button>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menú <span aria-hidden="true">☰</span></button>
     <nav id="navigation" aria-label="Navegación principal">
       <a href="#diagnostico">Diagnóstico</a><a href="#propuesta">Propuesta</a><a href="#implementacion">Implementación</a><a href="#estrategias">Estrategias</a><a href="#evaluacion">Evaluación</a><a href="#proyecciones">Proyecciones</a>
@@ -78,6 +80,18 @@
             <div id="dramatica" hidden><span class="demo-tag">LA ESCENA COBRA VIDA</span><p><em>(En una plaza, Elena mira a su alrededor. Al ver a Tomás, sonríe y corre hacia él).</em><br><strong>ELENA:</strong> ¡Tomás! Al fin te encuentro.</p></div>
           </div>
         </div>
+        <div class="director">
+          <div class="director-heading"><span class="mini-label">TU TURNO EN ESCENA ✦</span><h3>Una emoción cambia la escena.</h3><p>Elige una emoción y observa cómo se transforma la acotación.</p></div>
+          <div class="director-stage">
+            <div class="emotion-options" role="group" aria-label="Elige una emoción">
+              <button type="button" class="emotion-button active" data-emotion="alegria" aria-pressed="true">✺ Alegría</button>
+              <button type="button" class="emotion-button" data-emotion="nervios" aria-pressed="false">〰 Nervios</button>
+              <button type="button" class="emotion-button" data-emotion="sorpresa" aria-pressed="false">✦ Sorpresa</button>
+            </div>
+            <p class="director-script" aria-live="polite"><span>ELENA</span><br><em id="emotion-direction">(Sonríe y corre hacia Tomás con entusiasmo).</em><br>¡Tomás! Al fin te encuentro.</p>
+            <span class="director-note">LA MISMA FRASE · UNA NUEVA INTENCIÓN</span>
+          </div>
+        </div>
         <div class="oa-note"><span>✦</span><p><strong>Vinculación curricular · OA 13</strong><br>Expresarse creativamente mediante la escritura de textos de diversos géneros.</p></div>
       </div>
     </section>
@@ -137,7 +151,7 @@
       <div class="wrap school-layout"><div><div class="eyebrow"><span>✳</span> NUESTRO CONTEXTO</div><h2>Una comunidad<br><em>que educa integralmente.</em></h2><p>La Escuela Rafael Valentín Valdivieso es un establecimiento municipal de Recoleta que ofrece educación gratuita desde Educación Parvularia hasta 8.º básico.</p><p class="school-details">Jornada Escolar Completa · RBD 10307-1<br>Av. Arzobispo Valdivieso 0250, Recoleta</p></div><div class="school-card"><span class="mini-label">SELLOS INSTITUCIONALES</span><h3>Crecer también es<br>convivir y cuidar.</h3><div class="school-tags"><span>✦ Deporte y vida sana</span><span>✦ Multiculturalidad</span><span>✦ Buen trato</span><span>✦ Cuidado del medioambiente</span></div><p>Respeto, inclusión y convivencia para el desarrollo integral.</p></div></div>
     </section>
 
-    <section class="closing"><div class="wrap"><span class="closing-star">✳</span><span class="mini-label">EL TELÓN SIGUE ABIERTO</span><h2>Escribir es descubrir<br><em>nuevas posibilidades.</em></h2><p>Comprender para qué, cómo y para quién escribimos nos permite crear historias que cobran nuevas formas.</p><a class="button button-lime" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a></div></section>
+    <section class="closing"><div class="wrap"><span class="closing-star">✳</span><span class="mini-label">EL TELÓN SIGUE ABIERTO</span><h2>Escribir es descubrir<br><em>nuevas posibilidades.</em></h2><p>Comprender para qué, cómo y para quién escribimos nos permite crear historias que cobran nuevas formas.</p><div class="closing-actions"><button class="applause-button" type="button">✦ Dar un aplauso</button><a class="button button-lime" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a></div><p class="applause-message" aria-live="polite"></p><div class="confetti" aria-hidden="true"></div></div></section>
   </main>
   <footer><div class="wrap footer-inner"><a class="brand footer-brand" href="#inicio"><span class="brand-mark">✳</span><span>DE NARRADORES<br><strong>A DRAMATURGOS</strong></span></a><span>Innovación pedagógica · Lengua y Literatura</span><span>Diseñado para seguir creando ✦</span></div></footer>
 </body>
