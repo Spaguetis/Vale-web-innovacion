@@ -44,6 +44,25 @@ document.querySelectorAll(".emotion-button").forEach((button) => {
   });
 });
 
+const sceneSettings = {
+  biblioteca: "(En una biblioteca tranquila, Elena se acerca a Tomás).",
+  plaza: "(En una plaza soleada, Elena se acerca a Tomás).",
+  sala: "(En una sala de clases, Elena se levanta de su asiento)."
+};
+const sceneDialogues = {
+  libro: "¿Me ayudas a encontrar este libro?",
+  ayuda: "Necesito tu ayuda, ¿puedes acompañarme?",
+  idea: "¡Tengo una idea que quiero compartir contigo!"
+};
+const scenePlace = document.querySelector("#scene-place");
+const sceneGoal = document.querySelector("#scene-goal");
+function updateScene() {
+  document.querySelector("#scene-setting").textContent = sceneSettings[scenePlace.value];
+  document.querySelector("#scene-dialogue").textContent = sceneDialogues[sceneGoal.value];
+}
+scenePlace.addEventListener("change", updateScene);
+sceneGoal.addEventListener("change", updateScene);
+
 const quizFeedback = {
   parlamento: "Es un parlamento: muestra lo que dice el personaje. ¡Prueba otra vez!",
   acotacion: "¡Exacto! La acotación indica una acción que puede representarse.",
